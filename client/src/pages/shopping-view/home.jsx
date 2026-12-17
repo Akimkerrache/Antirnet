@@ -71,7 +71,7 @@ function ShoppingHome() {
   }, [dispatch]);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col pt-20">
       <Hero />
 
       <section id="categories" className="scroll-mt-28 px-4 py-16 sm:px-6">
@@ -130,7 +130,10 @@ function ShoppingHome() {
         </div>
       </section>
 
-      <section id="deals" className="scroll-mt-28 bg-gradient-to-b from-asugen-blue/[0.05] to-transparent px-4 py-16 sm:px-6">
+      <section
+        id="deals"
+        className="scroll-mt-28 bg-gradient-to-b from-asugen-blue/[0.05] to-transparent px-4 py-16 sm:px-6"
+      >
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             title={t("home.deals")}

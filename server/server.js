@@ -4,7 +4,11 @@ const cookieParser = require("cookie-parser");
 const cors = require("cors");
 const helmet = require("helmet");
 const hpp = require("hpp");
-const { authLimiter, apiLimiter, corsOrigin } = require("./middleware/security");
+const {
+  authLimiter,
+  apiLimiter,
+  corsOrigin,
+} = require("./middleware/security");
 const { rejectUnsafeKeys } = require("./middleware/validation");
 const authRouter = require("./routes/auth/auth-routes");
 const adminProductsRouter = require("./routes/admin/products-routes");
@@ -29,8 +33,8 @@ app.disable("x-powered-by");
 const allowedOrigins = [
   "http://localhost:5173",
   "http://127.0.0.1:5173",
-  "https://asugen.com",
-  "https://www.asugen.com",
+  "https://antirnet.com",
+  "https://www.antirnet.com",
   ...(process.env.CORS_ORIGINS || "").split(",").filter(Boolean),
 ];
 

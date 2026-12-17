@@ -87,7 +87,9 @@ function AdminSideBar({ open, setOpen }) {
           <div className="flex flex-col h-full">
             <SheetHeader className="border-b">
               <SheetTitle className="flex gap-2 mt-5 mb-5">
-                <span className="gradient-heading text-2xl font-black">Asugen</span>
+                <span className="gradient-heading text-2xl font-black">
+                  Antirnet
+                </span>
               </SheetTitle>
             </SheetHeader>
             <MenuItems setOpen={setOpen} />
@@ -101,7 +103,7 @@ function AdminSideBar({ open, setOpen }) {
           onClick={() => navigate("/admin/dashboard")}
           className="flex cursor-pointer items-center gap-2 mb-6"
         >
-          <span className="gradient-heading text-2xl font-black">Asugen</span>
+          <span className="gradient-heading text-2xl font-black">Antirnet</span>
         </div>
         <MenuItems />
       </aside>

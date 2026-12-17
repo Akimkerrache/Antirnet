@@ -13,13 +13,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { sortOptions } from "@/config";
 import { addToCart, fetchCartItems } from "@/store/shop/cart-slice";
 import { fetchAllFilteredProducts } from "@/store/shop/products-slice";
-import {
-  ArrowUpDownIcon,
-  Filter,
-  LoaderCircle,
-  Search,
-  X,
-} from "lucide-react";
+import { ArrowUpDownIcon, Filter, LoaderCircle, Search, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
@@ -57,8 +51,11 @@ function createSearchParamsHelper(filterParams) {
 function ShoppingListing() {
   const dispatch = useDispatch();
   const { productList } = useSelector((state) => state.shopProducts);
-  const { searchResults, isLoading: isSearching, hasError: searchError } =
-    useSelector((state) => state.shopSearch);
+  const {
+    searchResults,
+    isLoading: isSearching,
+    hasError: searchError,
+  } = useSelector((state) => state.shopSearch);
   const { cartItems } = useSelector((state) => state.shopCart);
   const { user } = useSelector((state) => state.auth);
   const { categoryList } = useSelector((state) => state.adminCategory);
@@ -103,24 +100,22 @@ function ShoppingListing() {
   }
   //kila
   function handleFilter(section, option) {
-    setFilters((prevFilters) => {
-      const newFilters = { ...prevFilters };
+    const selectedOptions = filters[section] || [];
+    const updatedOptions = selectedOptions.includes(option)
+      ? selectedOptions.filter((item) => item !== option)
+      : [...selectedOptions, option];
+    const newFilters = { ...filters };
 
-      if (!newFilters[section]) {
-        newFilters[section] = [option];
-      } else {
-        if (newFilters[section].includes(option)) {
-          newFilters[section] = newFilters[section].filter(
-            (item) => item !== option,
-          );
-        } else {
-          newFilters[section] = [...newFilters[section], option];
-        }
-      }
+    if (updatedOptions.length) {
+      newFilters[section] = updatedOptions;
+    } else {
+      delete newFilters[section];
+    }
 
-      sessionStorage.setItem("filters", JSON.stringify(newFilters));
-
-      return newFilters;
+    setFilters(newFilters);
+    sessionStorage.setItem("filters", JSON.stringify(newFilters));
+    setSearchParams(new URLSearchParams(createSearchParamsHelper(newFilters)), {
+      replace: true,
     });
   }
 
@@ -183,14 +178,6 @@ function ShoppingListing() {
   }, [searchParams]);
 
   useEffect(() => {
-    if (filters && Object.keys(filters).length > 0) {
-      const createQueryString = createSearchParamsHelper(filters);
-
-      setSearchParams(new URLSearchParams(createQueryString));
-    }
-  }, [filters, setSearchParams]);
-
-  useEffect(() => {
     if (filters !== null && sort !== null)
       dispatch(
         fetchAllFilteredProducts({ filterParams: filters, sortParams: sort }),
@@ -229,7 +216,7 @@ function ShoppingListing() {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 p-4 md:p-6">
+    <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 px-4 md:px-6 pt-28">
       <aside className="hidden md:block">
         <ProductFilter
           filters={filters}

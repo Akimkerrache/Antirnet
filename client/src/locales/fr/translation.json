@@ -1,6 +1,6 @@
 {
   "brand": {
-    "name": "Asugen",
+    "name": "Antirnet",
     "tagline": "Le grand marché algérien, simplifié."
   },
   "nav": {
@@ -23,7 +23,7 @@
   "hero": {
     "eyebrow": "La nouvelle place de marché algérienne",
     "title": "Tout ce dont l’Algérie a besoin. En un seul endroit.",
-    "description": "Découvrez Asugen, un marketplace moderne et facile à utiliser, avec une immense variété de produits, des achats sécurisés et une livraison partout en Algérie.",
+    "description": "Découvrez Antirnet, un marketplace moderne et facile à utiliser, avec une immense variété de produits, des achats sécurisés et une livraison partout en Algérie.",
     "shopNow": "Acheter maintenant",
     "categories": "Explorer les catégories",
     "products": "Plus de 10 000 produits",
@@ -64,10 +64,10 @@
     "privacy": "Confidentialité",
     "rights": "Tous droits réservés.",
     "location": "Algérie",
-    "email": "contact@asugen.com"
+    "email": "contact@antirnet.com"
   },
   "auth": {
-    "welcome": "Bienvenue sur Asugen",
+    "welcome": "Bienvenue sur Antirnet",
     "loginTitle": "Connectez-vous à votre compte",
     "login": "Se connecter",
     "registerTitle": "Créer un nouveau compte",
@@ -100,7 +100,7 @@
   },
   "contact": {
     "title": "Contactez-nous",
-    "subtitle": "Votre satisfaction est notre priorité. L’équipe Asugen est là pour vous.",
+    "subtitle": "Votre satisfaction est notre priorité. L’équipe Antirnet est là pour vous.",
     "whatsapp": "WhatsApp",
     "call": "Appelez-nous",
     "formTitle": "Envoyez-nous un message",

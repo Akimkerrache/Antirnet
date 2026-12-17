@@ -58,7 +58,7 @@ function Brand() {
       className="group flex shrink-0 items-center gap-3"
       aria-label={t("brand.name")}
     >
-      <img src={Logo} alt="Asugen Logo" className="h-12" />
+      <img src={Logo} alt="Antirnet Logo" className="h-12" />
     </Link>
   );
 }
@@ -265,7 +265,7 @@ function ShoppingHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-6">
+    <header className="fixed top-0 z-40 w-full px-3 pt-3 sm:px-6">
       <div className="glass-panel mx-auto flex h-[72px] max-w-7xl items-center justify-between rounded-2xl px-3 shadow-xl shadow-black/5 sm:px-5">
         <Brand />
         <div className="hidden lg:block">
@@ -288,7 +288,7 @@ function ShoppingHeader() {
           </SheetTrigger>
           <SheetContent
             side={i18n.dir() === "rtl" ? "right" : "left"}
-            className="glass-panel flex w-[300px] flex-col gap-6 border-white/20 pt-10 backdrop-blur-2xl"
+            className="glass-panel flex w-[300px] flex-col gap-6 border-white/20 pt-10 backdrop-blur-sm"
           >
             <SheetHeader>
               <SheetTitle className="gradient-heading">

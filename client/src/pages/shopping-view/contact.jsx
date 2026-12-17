@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MapPin, Phone, Mail, Send, MessageCircle } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
-import BgImage from "@/assets/account.png";
+import BgImage from "@/assets/shopBg.jpg";
 import { useTranslation } from "react-i18next";
 
 export default function ContactPage() {
@@ -177,7 +177,9 @@ export default function ContactPage() {
               <Card className="glass-card flex items-start gap-5 p-6">
                 <MapPin className="w-8 h-8 text-asugen-orange mt-1" />
                 <div>
-                  <h4 className="font-semibold text-lg">{t("contact.address")}</h4>
+                  <h4 className="font-semibold text-lg">
+                    {t("contact.address")}
+                  </h4>
                   <p className="text-muted-foreground leading-relaxed">
                     Aokas, Bejaïa, Algérie
                   </p>
@@ -187,7 +189,9 @@ export default function ContactPage() {
               <Card className="glass-card flex items-start gap-5 p-6">
                 <Phone className="w-8 h-8 text-asugen-orange mt-1" />
                 <div>
-                  <h4 className="font-semibold text-lg">{t("contact.phone")}</h4>
+                  <h4 className="font-semibold text-lg">
+                    {t("contact.phone")}
+                  </h4>
                   <a
                     href="tel:0796952361"
                     className="text-2xl font-bold text-asugen-orange hover:text-asugen-orange/80 transition-colors"
@@ -200,7 +204,9 @@ export default function ContactPage() {
               <Card className="glass-card flex items-start gap-5 p-6">
                 <Mail className="w-8 h-8 text-asugen-orange mt-1" />
                 <div>
-                  <h4 className="font-semibold text-lg">{t("forms.email.label")}</h4>
+                  <h4 className="font-semibold text-lg">
+                    {t("forms.email.label")}
+                  </h4>
                   <a
                     href="mailto:contact@asugen.com"
                     className="text-md md:text-xl font-medium text-asugen-orange hover:text-asugen-orange/80 transition-colors"

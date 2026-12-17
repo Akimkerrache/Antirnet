@@ -6,6 +6,7 @@ const initialState = {
   productList: [],
   todaysDeals: [],
   productDetails: null,
+  filteredProductsRequestId: null,
 }
 
 export const fetchAllFilteredProducts = createAsyncThunk(
@@ -56,14 +57,19 @@ const shoppingProductSlice = createSlice({
     builder
       .addCase(fetchAllFilteredProducts.pending, (state, action) => {
         state.isLoading = true;
+        state.filteredProductsRequestId = action.meta.requestId;
       })
       .addCase(fetchAllFilteredProducts.fulfilled, (state, action) => {
+        if (state.filteredProductsRequestId !== action.meta.requestId) return;
         state.isLoading = false;
         state.productList = action.payload.data;
+        state.filteredProductsRequestId = null;
       })
       .addCase(fetchAllFilteredProducts.rejected, (state, action) => {
+        if (state.filteredProductsRequestId !== action.meta.requestId) return;
         state.isLoading = false;
         state.productList = [];
+        state.filteredProductsRequestId = null;
       })
       .addCase(fetchProductDetails.pending, (state, action) => {
         state.isLoading = true;
