@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 5% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 5% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 5% 16%;
+    --primary: 211 58% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 48 16% 88%;
+    --secondary-foreground: 210 5% 16%;
+    --muted: 48 16% 94%;
+    --muted-foreground: 210 7% 40%;
+    --accent: 211 58% 94%;
+    --accent-foreground: 211 58% 35%;
+    --destructive: 12 82% 57%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 10% 88%;
+    --input: 210 10% 88%;
+    --ring: 211 58% 50%;
+    --radius: 0.9rem;
+    --chart-1: 12 82% 57%;
+    --chart-2: 211 58% 50%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 210 5% 11%;
+    --foreground: 48 16% 94%;
+    --card: 210 5% 14%;
+    --card-foreground: 48 16% 94%;
+    --popover: 210 5% 14%;
+    --popover-foreground: 48 16% 94%;
+    --primary: 211 58% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 5% 18%;
+    --secondary-foreground: 48 16% 94%;
+    --muted: 210 5% 18%;
+    --muted-foreground: 210 8% 70%;
+    --accent: 211 40% 22%;
+    --accent-foreground: 211 70% 85%;
+    --destructive: 12 70% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 8% 24%;
+    --input: 210 8% 24%;
+    --ring: 211 58% 58%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at 5% 0%, rgba(52, 124, 203, 0.1), transparent 34rem),
+      radial-gradient(circle at 95% 20%, rgba(235, 91, 56, 0.09), transparent 30rem);
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: rgba(235, 91, 56, 0.28);
+  }
+}
+
+@layer components {
+  .gradient-heading {
+    background: linear-gradient(100deg, #347ccb 5%, #347ccb 35%, #eb5b38 95%);
+    background-clip: text;
+    color: transparent;
+    -webkit-background-clip: text;
+  }
+
+  .glass-panel {
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 16px 50px rgba(39, 42, 45, 0.1);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .dark .glass-panel {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(39, 42, 45, 0.72);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  }
+
+  .glass-card {
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.58);
+    box-shadow: 0 14px 45px rgba(39, 42, 45, 0.08);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .dark .glass-card {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(39, 42, 45, 0.58);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+  }
+
+  .hero-glow {
+    position: absolute;
+    z-index: -1;
+    width: 26rem;
+    height: 26rem;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  .hero-glow-blue {
+    top: 2rem;
+    inset-inline-end: 32%;
+    background: #347ccb;
+  }
+
+  .hero-glow-orange {
+    bottom: 0;
+    inset-inline-end: 0;
+    background: #eb5b38;
+  }
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

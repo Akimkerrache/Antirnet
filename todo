@@ -1,0 +1,7 @@
+Products
+1- done
+2- Add the backend function for the statistics, All products, single product, (show the best 3 sold product for each month)....
+3- Add to the order model the parameter to follow up the orders, like to add the fallowUp {} that will have calls{first call, second call, ....}, Note{didn't asnwer, asnwred and confirmed, ... }, and if the fist call didn't answer display to call after 15 min, if second call didn't aswer call afetr 30 min ..etc
+this will help the manager to follow up the clients ...
+4- Add to the order form the list of client, so then the manager can choose a client if the client already existed (propose for non registred users to register and get discounts)
+5- Display the register form in the manager account to add new users

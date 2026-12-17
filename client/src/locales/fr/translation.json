@@ -1,0 +1,146 @@
+{
+  "brand": {
+    "name": "Asugen",
+    "tagline": "Le grand marché algérien, simplifié."
+  },
+  "nav": {
+    "home": "Accueil",
+    "products": "Produits",
+    "search": "Recherche",
+    "contact": "Contact",
+    "menu": "Ouvrir le menu"
+  },
+  "header": {
+    "login": "Connexion",
+    "welcome": "Bienvenue {{name}}",
+    "dashboard": "Tableau de bord",
+    "account": "Mon compte",
+    "logout": "Déconnexion",
+    "cart": "Panier",
+    "language": "Langue",
+    "themeLight": "Activer le thème clair",
+    "themeDark": "Activer le thème sombre"
+  },
+  "hero": {
+    "eyebrow": "La nouvelle place de marché algérienne",
+    "title": "Tout ce dont l’Algérie a besoin. En un seul endroit.",
+    "description": "Découvrez Asugen, un marketplace moderne et facile à utiliser, avec une immense variété de produits, des achats sécurisés et une livraison partout en Algérie.",
+    "shopNow": "Acheter maintenant",
+    "categories": "Explorer les catégories",
+    "products": "Plus de 10 000 produits",
+    "productsDetail": "Un catalogue qui grandit chaque jour",
+    "delivery": "Livraison en Algérie",
+    "deliveryDetail": "Rapide, suivie et fiable",
+    "payments": "Paiements sécurisés",
+    "paymentsDetail": "Achetez sereinement et en confiance",
+    "trusted": "Marketplace de confiance",
+    "trustedDetail": "Une expérience pensée pour l’Algérie"
+  },
+  "home": {
+    "shopByCategory": "Acheter par catégories",
+    "categorySubtitle": "Trouvez rapidement ce qui vous ressemble.",
+    "allProducts": "Voir tous les produits",
+    "deals": "Offres du jour",
+    "dealsSubtitle": "Des prix avantageux sur une sélection de produits populaires, pour une durée limitée.",
+    "featured": "Produits en vedette",
+    "addedToCart": "Produit ajouté au panier",
+    "emptyCategories": "De nouvelles catégories arrivent bientôt."
+  },
+  "product": {
+    "outOfStock": "Rupture de stock",
+    "remaining": "Plus que {{count}}",
+    "sale": "-{{percent}} %",
+    "add": "Ajouter au panier",
+    "order": "Voir le produit",
+    "loginTitle": "Connectez-vous pour continuer",
+    "loginDescription": "Votre panier et vos commandes seront disponibles sur tous vos appareils.",
+    "cancel": "Annuler"
+  },
+  "footer": {
+    "description": "Le marketplace algérien moderne : un choix immense, une expérience simple et des achats en toute confiance.",
+    "shopping": "Boutique",
+    "information": "Informations",
+    "products": "Tous les produits",
+    "deals": "Offres du jour",
+    "privacy": "Confidentialité",
+    "rights": "Tous droits réservés.",
+    "location": "Algérie",
+    "email": "contact@asugen.com"
+  },
+  "auth": {
+    "welcome": "Bienvenue sur Asugen",
+    "loginTitle": "Connectez-vous à votre compte",
+    "login": "Se connecter",
+    "registerTitle": "Créer un nouveau compte",
+    "register": "S'inscrire",
+    "noAccount": "Vous n’avez pas de compte ?",
+    "hasAccount": "Vous avez déjà un compte ?",
+    "loginError": "Erreur de connexion",
+    "registerError": "Erreur lors de l'inscription"
+  },
+  "listing": {
+    "allProducts": "Tous les produits",
+    "products": "{{count}} produits",
+    "filters": "Filtres",
+    "sort": "Trier par",
+    "empty": "Aucun produit ne correspond à vos filtres. Essayez une autre sélection.",
+    "noImageAlt": "Aucun produit trouvé",
+    "category": "Catégorie",
+    "sortOptions": {
+      "price-lowtohigh": "Prix : moins cher",
+      "price-hightolow": "Prix : plus cher",
+      "title-atoz": "A → Z",
+      "title-ztoa": "Z → A"
+    }
+  },
+  "search": {
+    "title": "Recherche de produits",
+    "placeholder": "Rechercher un produit, une marque ou une catégorie…",
+    "empty": "Aucun résultat trouvé. Essayez un autre mot-clé."
+  },
+  "contact": {
+    "title": "Contactez-nous",
+    "subtitle": "Votre satisfaction est notre priorité. L’équipe Asugen est là pour vous.",
+    "whatsapp": "WhatsApp",
+    "call": "Appelez-nous",
+    "formTitle": "Envoyez-nous un message",
+    "fullName": "Nom complet",
+    "fullNamePlaceholder": "Votre nom et prénom",
+    "message": "Votre message",
+    "messagePlaceholder": "Décrivez votre demande, vos questions ou vos remarques…",
+    "sending": "Envoi en cours…",
+    "send": "Envoyer le message",
+    "sent": "Message envoyé avec succès",
+    "responseTime": "Nous répondons à tous vos messages dans les 24 heures.",
+    "address": "Notre adresse",
+    "phone": "Téléphone",
+    "findUs": "Où nous trouver"
+  },
+  "cart": {
+    "title": "Votre panier",
+    "total": "Total",
+    "checkout": "Passer à la caisse"
+  },
+  "forms": {
+    "identifier": {
+      "label": "E-mail ou téléphone",
+      "placeholder": "Saisissez votre e-mail ou téléphone"
+    },
+    "password": {
+      "label": "Mot de passe",
+      "placeholder": "Saisissez votre mot de passe"
+    },
+    "userName": {
+      "label": "Nom d’utilisateur",
+      "placeholder": "Choisissez un nom d’utilisateur"
+    },
+    "email": {
+      "label": "E-mail",
+      "placeholder": "Saisissez votre e-mail"
+    },
+    "phone": {
+      "label": "Téléphone",
+      "placeholder": "Saisissez votre numéro"
+    }
+  }
+}

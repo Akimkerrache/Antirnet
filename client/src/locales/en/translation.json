@@ -1,0 +1,146 @@
+{
+  "brand": {
+    "name": "Asugen",
+    "tagline": "Algeria’s marketplace, made simple."
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "search": "Search",
+    "contact": "Contact",
+    "menu": "Open menu"
+  },
+  "header": {
+    "login": "Sign in",
+    "welcome": "Welcome {{name}}",
+    "dashboard": "Dashboard",
+    "account": "My account",
+    "logout": "Sign out",
+    "cart": "Shopping cart",
+    "language": "Language",
+    "themeLight": "Enable light theme",
+    "themeDark": "Enable dark theme"
+  },
+  "hero": {
+    "eyebrow": "Algeria’s new online marketplace",
+    "title": "Everything Algeria needs. All in one place.",
+    "description": "Discover Asugen, a modern and easy-to-use marketplace with an enormous product variety, secure shopping, and delivery across Algeria.",
+    "shopNow": "Shop now",
+    "categories": "Explore categories",
+    "products": "10,000+ products",
+    "productsDetail": "A catalog that grows every day",
+    "delivery": "Delivery across Algeria",
+    "deliveryDetail": "Fast, tracked, and reliable",
+    "payments": "Secure payments",
+    "paymentsDetail": "Shop with confidence and peace of mind",
+    "trusted": "A trusted marketplace",
+    "trustedDetail": "An experience designed for Algeria"
+  },
+  "home": {
+    "shopByCategory": "Shop by category",
+    "categorySubtitle": "Find what matches your life, faster.",
+    "allProducts": "See all products",
+    "deals": "Today’s deals",
+    "dealsSubtitle": "Great prices on popular products for a limited time.",
+    "featured": "Featured products",
+    "addedToCart": "Product added to cart",
+    "emptyCategories": "New categories are coming soon."
+  },
+  "product": {
+    "outOfStock": "Out of stock",
+    "remaining": "Only {{count}} left",
+    "sale": "-{{percent}}%",
+    "add": "Add to cart",
+    "order": "View product",
+    "loginTitle": "Sign in to continue",
+    "loginDescription": "Your cart and orders will be available across all your devices.",
+    "cancel": "Cancel"
+  },
+  "footer": {
+    "description": "Algeria’s modern marketplace: a huge selection, a simple experience, and confident shopping.",
+    "shopping": "Shop",
+    "information": "Information",
+    "products": "All products",
+    "deals": "Today’s deals",
+    "privacy": "Privacy",
+    "rights": "All rights reserved.",
+    "location": "Algeria",
+    "email": "contact@asugen.com"
+  },
+  "auth": {
+    "welcome": "Welcome to Asugen",
+    "loginTitle": "Sign in to your account",
+    "login": "Sign in",
+    "registerTitle": "Create a new account",
+    "register": "Create account",
+    "noAccount": "Don’t have an account?",
+    "hasAccount": "Already have an account?",
+    "loginError": "Sign-in error",
+    "registerError": "Registration error"
+  },
+  "listing": {
+    "allProducts": "All products",
+    "products": "{{count}} products",
+    "filters": "Filters",
+    "sort": "Sort by",
+    "empty": "No products match your filters. Try another selection.",
+    "noImageAlt": "No products found",
+    "category": "Category",
+    "sortOptions": {
+      "price-lowtohigh": "Price: low to high",
+      "price-hightolow": "Price: high to low",
+      "title-atoz": "A → Z",
+      "title-ztoa": "Z → A"
+    }
+  },
+  "search": {
+    "title": "Search products",
+    "placeholder": "Search for a product, brand, or category…",
+    "empty": "No results found. Try another keyword."
+  },
+  "contact": {
+    "title": "Contact us",
+    "subtitle": "Your satisfaction is our priority. The Asugen team is here for you.",
+    "whatsapp": "WhatsApp",
+    "call": "Call us",
+    "formTitle": "Send us a message",
+    "fullName": "Full name",
+    "fullNamePlaceholder": "Your first and last name",
+    "message": "Your message",
+    "messagePlaceholder": "Describe your request, questions, or comments…",
+    "sending": "Sending…",
+    "send": "Send message",
+    "sent": "Message sent successfully",
+    "responseTime": "We reply to every message within 24 hours.",
+    "address": "Our address",
+    "phone": "Phone",
+    "findUs": "Find us"
+  },
+  "cart": {
+    "title": "Your cart",
+    "total": "Total",
+    "checkout": "Proceed to checkout"
+  },
+  "forms": {
+    "identifier": {
+      "label": "Email or phone",
+      "placeholder": "Enter your email or phone"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Enter your password"
+    },
+    "userName": {
+      "label": "Username",
+      "placeholder": "Choose a username"
+    },
+    "email": {
+      "label": "Email",
+      "placeholder": "Enter your email"
+    },
+    "phone": {
+      "label": "Phone",
+      "placeholder": "Enter your phone number"
+    }
+  }
+}
