@@ -4,6 +4,7 @@ const { searchProducts } = require("../../controllers/shop/search-controller");
 
 const router = express.Router();
 
+router.get("/", searchProducts);
 router.get("/:keyword", searchProducts);
 
 module.exports = router;

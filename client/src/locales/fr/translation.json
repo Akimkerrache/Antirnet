@@ -6,7 +6,6 @@
   "nav": {
     "home": "Accueil",
     "products": "Produits",
-    "search": "Recherche",
     "contact": "Contact",
     "menu": "Ouvrir le menu"
   },
@@ -81,6 +80,12 @@
   "listing": {
     "allProducts": "Tous les produits",
     "products": "{{count}} produits",
+    "search": "Rechercher des produits",
+    "searchPlaceholder": "Produit, marque ou catégorie...",
+    "searching": "Recherche en cours...",
+    "clearSearch": "Effacer la recherche",
+    "searchEmpty": "Aucun produit trouvé. Essayez une autre recherche.",
+    "searchError": "La recherche a échoué. Veuillez réessayer.",
     "filters": "Filtres",
     "sort": "Trier par",
     "empty": "Aucun produit ne correspond à vos filtres. Essayez une autre sélection.",
@@ -92,11 +97,6 @@
       "title-atoz": "A → Z",
       "title-ztoa": "Z → A"
     }
-  },
-  "search": {
-    "title": "Recherche de produits",
-    "placeholder": "Rechercher un produit, une marque ou une catégorie…",
-    "empty": "Aucun résultat trouvé. Essayez un autre mot-clé."
   },
   "contact": {
     "title": "Contactez-nous",

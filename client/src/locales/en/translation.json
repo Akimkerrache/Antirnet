@@ -6,7 +6,6 @@
   "nav": {
     "home": "Home",
     "products": "Products",
-    "search": "Search",
     "contact": "Contact",
     "menu": "Open menu"
   },
@@ -81,6 +80,12 @@
   "listing": {
     "allProducts": "All products",
     "products": "{{count}} products",
+    "search": "Search products",
+    "searchPlaceholder": "Search products, brands, or categories...",
+    "searching": "Searching...",
+    "clearSearch": "Clear search",
+    "searchEmpty": "No matching products. Try another search.",
+    "searchError": "Search couldn't be completed. Please try again.",
     "filters": "Filters",
     "sort": "Sort by",
     "empty": "No products match your filters. Try another selection.",
@@ -92,11 +97,6 @@
       "title-atoz": "A → Z",
       "title-ztoa": "Z → A"
     }
-  },
-  "search": {
-    "title": "Search products",
-    "placeholder": "Search for a product, brand, or category…",
-    "empty": "No results found. Try another keyword."
   },
   "contact": {
     "title": "Contact us",

@@ -72,9 +72,7 @@ function MenuItems({ onNavigate }) {
   function handleNavigate(menuItem) {
     sessionStorage.removeItem("filters");
     const currentFilter =
-      menuItem.id !== "home" &&
-      menuItem.id !== "products" &&
-      menuItem.id !== "search"
+      menuItem.id !== "home" && menuItem.id !== "products"
         ? { category: [menuItem.id] }
         : null;
     sessionStorage.setItem("filters", JSON.stringify(currentFilter));

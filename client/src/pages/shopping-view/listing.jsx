@@ -13,14 +13,25 @@ import { useToast } from "@/components/ui/use-toast";
 import { sortOptions } from "@/config";
 import { addToCart, fetchCartItems } from "@/store/shop/cart-slice";
 import { fetchAllFilteredProducts } from "@/store/shop/products-slice";
-import { ArrowUpDownIcon, Filter } from "lucide-react";
-import { useEffect, useState } from "react";
+import {
+  ArrowUpDownIcon,
+  Filter,
+  LoaderCircle,
+  Search,
+  X,
+} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { fetchAllCategories } from "@/store/admin/category-slice";
 import emptySearch from "@/assets/task-searching.png";
+import { Input } from "@/components/ui/input";
+import {
+  getSearchResults,
+  resetSearchResults,
+} from "@/store/shop/search-slice";
 import {
   Sheet,
   SheetContent,
@@ -46,14 +57,44 @@ function createSearchParamsHelper(filterParams) {
 function ShoppingListing() {
   const dispatch = useDispatch();
   const { productList } = useSelector((state) => state.shopProducts);
+  const { searchResults, isLoading: isSearching, hasError: searchError } =
+    useSelector((state) => state.shopSearch);
   const { cartItems } = useSelector((state) => state.shopCart);
   const { user } = useSelector((state) => state.auth);
   const { categoryList } = useSelector((state) => state.adminCategory);
   const [filters, setFilters] = useState({});
   const [sort, setSort] = useState(null);
+  const [keyword, setKeyword] = useState("");
+  const [isSearchDebouncing, setIsSearchDebouncing] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const { toast } = useToast();
   const { t } = useTranslation();
+  const normalizedKeyword = keyword.trim();
+
+  const displayedProducts = useMemo(() => {
+    if (!normalizedKeyword) return productList || [];
+
+    const filteredResults = searchResults.filter((product) => {
+      if (!filters.category?.length) return true;
+      const productCategory = product.category?._id ?? product.category;
+
+      return filters.category.includes(productCategory);
+    });
+
+    return [...filteredResults].sort((first, second) => {
+      switch (sort) {
+        case "price-hightolow":
+          return (second.price || 0) - (first.price || 0);
+        case "title-atoz":
+          return (first.title || "").localeCompare(second.title || "");
+        case "title-ztoa":
+          return (second.title || "").localeCompare(first.title || "");
+        case "price-lowtohigh":
+        default:
+          return (first.price || 0) - (second.price || 0);
+      }
+    });
+  }, [filters.category, normalizedKeyword, productList, searchResults, sort]);
 
   // const categorySearchParam = searchParams.get("category");
 
@@ -156,7 +197,36 @@ function ShoppingListing() {
       );
   }, [dispatch, sort, filters]);
 
-  //  console.log(productList, "productListproductListproductList");
+  useEffect(() => {
+    if (!normalizedKeyword) {
+      setIsSearchDebouncing(false);
+      dispatch(resetSearchResults());
+      return undefined;
+    }
+
+    setIsSearchDebouncing(true);
+    dispatch(resetSearchResults());
+    const timer = window.setTimeout(() => {
+      dispatch(
+        getSearchResults({
+          keyword: normalizedKeyword,
+          categories: filters.category || [],
+        }),
+      );
+      setIsSearchDebouncing(false);
+    }, 300);
+
+    return () => window.clearTimeout(timer);
+  }, [dispatch, filters.category, normalizedKeyword]);
+
+  function handleSearchChange(event) {
+    const nextKeyword = event.target.value;
+    setKeyword(nextKeyword);
+    if (nextKeyword.trim() !== normalizedKeyword) {
+      setIsSearchDebouncing(Boolean(nextKeyword.trim()));
+      dispatch(resetSearchResults());
+    }
+  }
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 p-4 md:p-6">
@@ -167,45 +237,48 @@ function ShoppingListing() {
           categories={categoryList}
         />
       </aside>
-      <div className="md:hidden flex items-center justify-between mb-4">
-        <h2 className="text-xl font-bold">{t("listing.allProducts")}</h2>
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button
-              variant="outline"
-              size="sm"
-              className="flex items-center gap-2"
-            >
-              <Filter className="h-4 w-4" />
-              {t("listing.filters")}
-            </Button>
-          </SheetTrigger>
-          <SheetContent
-            side="left"
-            className="w-[300px] sm:w-[400px] overflow-y-auto bg-white/80 backdrop-blur-sm"
-          >
-            <SheetHeader className="border-b pb-4">
-              <SheetTitle className="text-left">
-                {t("listing.filters")}
-              </SheetTitle>
-            </SheetHeader>
-            <div className="mt-4">
-              <ProductFilter
-                filters={filters}
-                handleFilter={handleFilter}
-                categories={categoryList}
-              />
-            </div>
-          </SheetContent>
-        </Sheet>
-      </div>
-
       <div className="bg-background w-full rounded-lg shadow-sm">
-        <div className="p-4 border-b flex items-center justify-between">
-          <h2 className="text-lg font-extrabold">{t("listing.allProducts")}</h2>
-          <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-4 border-b p-4">
+          <h2 className="text-lg font-extrabold whitespace-nowrap">
+            {t("listing.allProducts")}
+          </h2>
+          <div className="relative mx-auto min-w-[min(100%,16rem)] max-w-xl flex-1">
+            <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              type="text"
+              value={keyword}
+              maxLength={100}
+              onChange={handleSearchChange}
+              placeholder={t("listing.searchPlaceholder")}
+              aria-label={t("listing.search")}
+              className="h-11 rounded-xl border-border/70 bg-muted/40 ps-10 pe-10 focus-visible:bg-background"
+            />
+            {normalizedKeyword && (isSearching || isSearchDebouncing) && (
+              <LoaderCircle
+                className="absolute end-10 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-asugen-blue"
+                aria-label={t("listing.searching")}
+              />
+            )}
+            {keyword && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={() => {
+                  setKeyword("");
+                  setIsSearchDebouncing(false);
+                  dispatch(resetSearchResults());
+                }}
+                className="absolute end-1 top-1/2 h-8 w-8 -translate-y-1/2 rounded-full text-muted-foreground"
+                aria-label={t("listing.clearSearch")}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            )}
+          </div>
+          <div className="ms-auto flex items-center gap-3">
             <span className="text-muted-foreground">
-              {t("listing.products", { count: productList?.length || 0 })}
+              {t("listing.products", { count: displayedProducts.length })}
             </span>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -231,44 +304,89 @@ function ShoppingListing() {
                 </DropdownMenuRadioGroup>
               </DropdownMenuContent>
             </DropdownMenu>
+            <div className="md:hidden">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="flex items-center gap-2"
+                  >
+                    <Filter className="h-4 w-4" />
+                    {t("listing.filters")}
+                  </Button>
+                </SheetTrigger>
+                <SheetContent
+                  side="left"
+                  className="w-[300px] overflow-y-auto bg-white/80 backdrop-blur-sm sm:w-[400px]"
+                >
+                  <SheetHeader className="border-b pb-4">
+                    <SheetTitle className="text-left">
+                      {t("listing.filters")}
+                    </SheetTitle>
+                  </SheetHeader>
+                  <div className="mt-4">
+                    <ProductFilter
+                      filters={filters}
+                      handleFilter={handleFilter}
+                      categories={categoryList}
+                    />
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 bg-muted/30">
           <AnimatePresence>
-            {productList && productList.length === 0 && (
-              <div className="col-span-full flex flex-col items-center justify-center py-10">
-                <img
-                  src={emptySearch}
-                  alt={t("listing.noImageAlt")}
-                  className="w-40 h-40 object-contain mb-4 opacity-80"
-                />
-                <p className="text-gray-500 font-semibold">
-                  {t("listing.empty")}
-                </p>
+            {searchError && normalizedKeyword && (
+              <div className="col-span-full py-10 text-center font-semibold text-destructive">
+                {t("listing.searchError")}
               </div>
             )}
-            {productList &&
-              productList.length > 0 &&
-              productList.map((productItem) => (
-                <motion.div
-                  key={productItem._id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{
-                    type: "spring",
-                    damping: 20,
-                    stiffness: 50,
-                    mass: 0.5,
-                  }}
-                >
-                  <ShoppingProductTile
-                    product={productItem}
-                    handleAddtoCart={handleAddtoCart}
+            {(isSearching || isSearchDebouncing) && normalizedKeyword && (
+              <div className="col-span-full flex items-center justify-center gap-2 py-10 text-muted-foreground">
+                <LoaderCircle className="h-5 w-5 animate-spin" />
+                {t("listing.searching")}
+              </div>
+            )}
+            {!isSearching &&
+              !isSearchDebouncing &&
+              !searchError &&
+              displayedProducts.length === 0 && (
+                <div className="col-span-full flex flex-col items-center justify-center py-10">
+                  <img
+                    src={emptySearch}
+                    alt={t("listing.noImageAlt")}
+                    className="mb-4 h-40 w-40 object-contain opacity-80"
                   />
-                </motion.div>
-              ))}
+                  <p className="font-semibold text-gray-500">
+                    {normalizedKeyword
+                      ? t("listing.searchEmpty")
+                      : t("listing.empty")}
+                  </p>
+                </div>
+              )}
+            {displayedProducts.map((productItem) => (
+              <motion.div
+                key={productItem._id}
+                layout
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{
+                  type: "spring",
+                  damping: 20,
+                  stiffness: 50,
+                  mass: 0.5,
+                }}
+              >
+                <ShoppingProductTile
+                  product={productItem}
+                  handleAddtoCart={handleAddtoCart}
+                />
+              </motion.div>
+            ))}
           </AnimatePresence>
         </div>
       </div>
