@@ -104,7 +104,7 @@ function ShoppingCheckout() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto p-0 md:p-5">
+    <div className="max-w-7xl mx-auto px-0 md:px-5 py-28">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5 p-5">
         <Address
           selectedId={currentSelectedAddress}

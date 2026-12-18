@@ -2,6 +2,9 @@ const paypal = require("../../helpers/paypal");
 const Order = require("../../models/Order");
 const Cart = require("../../models/Cart");
 const Product = require("../../models/Product");
+const {
+  sendOrderCreatedNotification,
+} = require("../../services/email-notifications");
 
 const createOrder = async (req, res) => {
   try {
@@ -59,7 +62,21 @@ const createOrder = async (req, res) => {
       orderData.orderStatus = orderData.orderStatus || "delivered"; // default for staff
     }
 
+    if (req.user?.role === "client") {
+      orderData.customerEmail = req.user.email;
+    }
+
     const newOrder = await Order.create(orderData);
+
+    try {
+      await sendOrderCreatedNotification(newOrder);
+      console.info(`Order notification sent for ${newOrder._id}`);
+    } catch (error) {
+      console.error(
+        `Order notification failed for ${newOrder._id}:`,
+        error.message,
+      );
+    }
 
     res.status(201).json({
       success: true,

@@ -1,5 +1,4 @@
 import {
-  BadgeCheck,
   LayoutDashboard,
   ShoppingBasket,
   List,
@@ -9,6 +8,7 @@ import {
 import { Fragment } from "react";
 import { useNavigate, useLocation } from "react-router-dom"; // ← added useLocation
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../ui/sheet";
+import PropTypes from "prop-types";
 
 const adminSidebarMenuItems = [
   {
@@ -48,28 +48,30 @@ function MenuItems({ setOpen }) {
   const location = useLocation(); // ← NEW: get current route
 
   return (
-    <nav className="mt-8 flex-col flex gap-2">
+    <nav className="mt-6 flex flex-col gap-2">
       {adminSidebarMenuItems.map((menuItem) => {
         const isActive = location.pathname === menuItem.path;
 
         return (
-          <div
+          <button
+            type="button"
             key={menuItem.id}
             onClick={() => {
               navigate(menuItem.path);
               if (setOpen) setOpen(false);
             }}
-            className={`flex cursor-pointer text-md items-center gap-2 rounded-md px-3 py-2 transition-all
+            aria-current={isActive ? "page" : undefined}
+            className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium transition-all
               ${
                 isActive
-                  ? "bg-red/20 border border-red text-foreground font-medium shadow-sm"
+                  ? "border border-red bg-red/10 text-foreground shadow-sm"
                   : "text-muted-foreground hover:bg-red/20 hover:text-foreground"
               }
             `}
           >
-            {menuItem.icon}
+            <span className="shrink-0 [&>svg]:h-5 [&>svg]:w-5">{menuItem.icon}</span>
             <span>{menuItem.label}</span>
-          </div>
+          </button>
         );
       })}
     </nav>
@@ -83,7 +85,7 @@ function AdminSideBar({ open, setOpen }) {
     <Fragment>
       {/* Mobile Sidebar (Sheet) */}
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="left" className="w-64">
+        <SheetContent side="left" className="w-[min(18rem,85vw)] p-5">
           <div className="flex flex-col h-full">
             <SheetHeader className="border-b">
               <SheetTitle className="flex gap-2 mt-5 mb-5">
@@ -98,7 +100,7 @@ function AdminSideBar({ open, setOpen }) {
       </Sheet>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden w-54 flex-col border-r bg-background p-4 lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col border-r bg-background p-4 lg:flex">
         <div
           onClick={() => navigate("/admin/dashboard")}
           className="flex cursor-pointer items-center gap-2 mb-6"
@@ -112,3 +114,12 @@ function AdminSideBar({ open, setOpen }) {
 }
 
 export default AdminSideBar;
+
+MenuItems.propTypes = {
+  setOpen: PropTypes.func,
+};
+
+AdminSideBar.propTypes = {
+  open: PropTypes.bool.isRequired,
+  setOpen: PropTypes.func.isRequired,
+};

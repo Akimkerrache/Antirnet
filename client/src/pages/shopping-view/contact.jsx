@@ -74,7 +74,7 @@ export default function ContactPage() {
               variant="default"
               className="border-white bg-white/10 text-white backdrop-blur-sm hover:bg-white hover:text-asugen-dark"
             >
-              <a href="tel:0796952361" className="flex items-center gap-2">
+              <a href="tel:0696195532" className="flex items-center gap-2">
                 <Phone className="h-5 w-5" />
                 {t("contact.call")}
               </a>
@@ -134,7 +134,7 @@ export default function ContactPage() {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="07 96 95 23 61"
+                      placeholder="07 12 23 45 67"
                     />
                   </div>
 
@@ -181,7 +181,7 @@ export default function ContactPage() {
                     {t("contact.address")}
                   </h4>
                   <p className="text-muted-foreground leading-relaxed">
-                    Aokas, Bejaïa, Algérie
+                    Bejaïa, Algérie
                   </p>
                 </div>
               </Card>
@@ -193,10 +193,10 @@ export default function ContactPage() {
                     {t("contact.phone")}
                   </h4>
                   <a
-                    href="tel:0796952361"
+                    href="tel:0696195532"
                     className="text-2xl font-bold text-asugen-orange hover:text-asugen-orange/80 transition-colors"
                   >
-                    0796 95 23 61
+                    06 96 19 55 32
                   </a>
                 </div>
               </Card>
@@ -208,10 +208,10 @@ export default function ContactPage() {
                     {t("forms.email.label")}
                   </h4>
                   <a
-                    href="mailto:contact@asugen.com"
+                    href="mailto:contact@antirnet.com"
                     className="text-md md:text-xl font-medium text-asugen-orange hover:text-asugen-orange/80 transition-colors"
                   >
-                    contact@asugen.com
+                    contact@antirnet.com
                   </a>
                 </div>
               </Card>

@@ -1,6 +1,9 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../../models/User");
+const {
+  sendUserRegistrationNotifications,
+} = require("../../services/email-notifications");
 
 // ====================== REGISTER ======================
 const registerUser = async (req, res) => {
@@ -28,6 +31,28 @@ const registerUser = async (req, res) => {
     });
 
     await newUser.save();
+
+    sendUserRegistrationNotifications(newUser)
+      .then(({ welcome, admin }) => {
+        if (welcome.status === "rejected") {
+          console.error(
+            "Welcome email failed:",
+            welcome.reason?.message || welcome.reason,
+          );
+        }
+        if (admin.status === "rejected") {
+          console.error(
+            "Admin registration email failed:",
+            admin.reason?.message || admin.reason,
+          );
+        }
+      })
+      .catch((error) => {
+        console.error(
+          "Registration notification setup failed:",
+          error.message,
+        );
+      });
 
     res.status(200).json({
       success: true,

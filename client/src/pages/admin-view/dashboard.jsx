@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAllProducts } from "@/store/admin/products-slice";
 import { fetchAllCategories } from "@/store/admin/category-slice";
@@ -25,9 +25,11 @@ import {
   WorkflowIcon,
   XCircle,
 } from "lucide-react";
+import PageLoader from "@/components/common/page-loader";
 
 function AdminDashboard() {
   const dispatch = useDispatch();
+  const [isDashboardLoading, setIsDashboardLoading] = useState(true);
 
   const { productList = [] } =
     useSelector((state) => state.adminProducts) || {};
@@ -60,11 +62,22 @@ function AdminDashboard() {
   ).length;
 
   useEffect(() => {
-    dispatch(fetchAllProducts());
-    dispatch(fetchAllCategories());
-    dispatch(getAllOrdersForAdmin());
-    dispatch(getTopSellingProducts());
-    dispatch(getTopEarningProducts());
+    let isMounted = true;
+    const requests = [
+      dispatch(fetchAllProducts()),
+      dispatch(fetchAllCategories()),
+      dispatch(getAllOrdersForAdmin()),
+      dispatch(getTopSellingProducts()),
+      dispatch(getTopEarningProducts()),
+    ];
+
+    Promise.all(requests).then(() => {
+      if (isMounted) setIsDashboardLoading(false);
+    });
+
+    return () => {
+      isMounted = false;
+    };
   }, [dispatch]);
 
   const chartData = categoryList.map((category) => {
@@ -83,99 +96,133 @@ function AdminDashboard() {
     0,
   );
   return (
-    <div className="p-6 space-y-8">
-      <h1 className="text-3xl font-bold">Admin Dashboard</h1>
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <>
+    {isDashboardLoading && <PageLoader />}
+    <div className="mx-auto w-full max-w-screen-2xl min-w-0 space-y-5 sm:space-y-7">
+      <h1 className="text-2xl font-bold sm:text-3xl">Admin Dashboard</h1>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5">
         <Card className="rounded-2xl shadow-md">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>En attente</CardTitle>
-            <Loader2 className="text-rose-400" />
+          <CardHeader className="flex flex-row items-start justify-between gap-2 p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">
+              En attente
+            </CardTitle>
+            <Loader2 className="h-5 w-5 shrink-0 text-rose-400" />
           </CardHeader>
-          <CardContent>
-            <p className="text-4xl rounded-2xl font-bold">
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-3xl font-bold sm:text-4xl">
               {pendingOrdersCount}
             </p>
           </CardContent>
         </Card>
         <Card className="rounded-2xl shadow-md">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>En cours</CardTitle>
-            <WorkflowIcon className="text-amber-400" />
+          <CardHeader className="flex flex-row items-start justify-between gap-2 p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">
+              En cours
+            </CardTitle>
+            <WorkflowIcon className="h-5 w-5 shrink-0 text-amber-400" />
           </CardHeader>
-          <CardContent>
-            <p className="text-4xl font-bold">{inProcessOrdersCount}</p>
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-3xl font-bold sm:text-4xl">
+              {inProcessOrdersCount}
+            </p>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>En livraison</CardTitle>
-            <ShipIcon className="text-cyan-500" />
+          <CardHeader className="flex flex-row items-start justify-between gap-2 p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">
+              En livraison
+            </CardTitle>
+            <ShipIcon className="h-5 w-5 shrink-0 text-cyan-500" />
           </CardHeader>
-          <CardContent>
-            <p className="text-5xl font-bold">{inShippingOrdersCount}</p>
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-3xl font-bold sm:text-4xl">
+              {inShippingOrdersCount}
+            </p>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Rejetées</CardTitle>
-            <XCircle className="text-red" />
+          <CardHeader className="flex flex-row items-start justify-between gap-2 p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">
+              Rejetées
+            </CardTitle>
+            <XCircle className="h-5 w-5 shrink-0 text-red" />
           </CardHeader>
-          <CardContent>
-            <p className="text-5xl font-bold">{rejectedOrdersCount}</p>
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-3xl font-bold sm:text-4xl">
+              {rejectedOrdersCount}
+            </p>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Livrés</CardTitle>
-            <CheckCircle className="text-green" />
+          <CardHeader className="flex flex-row items-start justify-between gap-2 p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">
+              Livrés
+            </CardTitle>
+            <CheckCircle className="h-5 w-5 shrink-0 text-green" />
           </CardHeader>
-          <CardContent>
-            <p className="text-5xl font-bold text-primary">
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-3xl font-bold text-primary sm:text-4xl">
               {deliveredOrdersCount}
             </p>
           </CardContent>
         </Card>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <Card className="rounded-2xl shadow-md">
-          <CardHeader>
-            <CardTitle>Total Produits</CardTitle>
+          <CardHeader className="p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">
+              Total Produits
+            </CardTitle>
           </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">{productList.length}</p>
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-2xl font-bold sm:text-3xl">
+              {productList.length}
+            </p>
           </CardContent>
         </Card>
 
         <Card className="rounded-2xl shadow-sm">
-          <CardHeader>
-            <CardTitle>Total Categories</CardTitle>
+          <CardHeader className="p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">
+              Total Categories
+            </CardTitle>
           </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">{categoryList.length}</p>
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-2xl font-bold sm:text-3xl">
+              {categoryList.length}
+            </p>
           </CardContent>
         </Card>
 
         <Card className="rounded-2xl shadow-sm">
-          <CardHeader>
-            <CardTitle>Total Commandes</CardTitle>
+          <CardHeader className="p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">
+              Total Commandes
+            </CardTitle>
           </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">{orderList.length}</p>
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-2xl font-bold sm:text-3xl">
+              {orderList.length}
+            </p>
           </CardContent>
         </Card>
 
         <Card className="rounded-2xl shadow-sm">
-          <CardHeader>
-            <CardTitle>Total Revenus</CardTitle>
+          <CardHeader className="p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">
+              Total Revenus
+            </CardTitle>
           </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">{totalRevenue.toFixed(2)} DZD</p>
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-lg font-bold sm:text-3xl">
+              {totalRevenue.toFixed(2)} DZD
+            </p>
           </CardContent>
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid min-w-0 grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-2">
         <TopProductsChart
           title="🔥 Top 5 Meilleurs Vendeurs"
           data={topSelling}
@@ -192,26 +239,41 @@ function AdminDashboard() {
       </div>
 
       {/* ===== CHART SECTION ===== */}
-      <Card className="rounded-2xl shadow-sm">
-        <CardHeader>
-          <CardTitle>Produits par Catégorie</CardTitle>
+      <Card className="min-w-0 overflow-hidden rounded-2xl shadow-sm">
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-lg sm:text-2xl">
+            Produits par Catégorie
+          </CardTitle>
         </CardHeader>
 
-        <CardContent>
-          <div className="h-[400px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="products" radius={[8, 8, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+        <CardContent className="min-w-0 px-4 pb-4 sm:px-6 sm:pb-6">
+          <div className="overflow-x-auto">
+            <div className="h-[320px] min-w-[34rem] sm:h-[380px] sm:min-w-0">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={chartData}
+                  margin={{ top: 8, right: 12, left: 0, bottom: 52 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis
+                    dataKey="name"
+                    angle={-30}
+                    textAnchor="end"
+                    height={64}
+                    tick={{ fontSize: 11 }}
+                    interval="preserveStartEnd"
+                  />
+                  <YAxis />
+                  <Tooltip />
+                  <Bar dataKey="products" radius={[8, 8, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
           </div>
         </CardContent>
       </Card>
     </div>
+    </>
   );
 }
 

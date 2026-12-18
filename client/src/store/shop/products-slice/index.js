@@ -7,6 +7,8 @@ const initialState = {
   todaysDeals: [],
   productDetails: null,
   filteredProductsRequestId: null,
+  isFilteredProductsLoading: false,
+  isDealsLoading: false,
 }
 
 export const fetchAllFilteredProducts = createAsyncThunk(
@@ -57,35 +59,45 @@ const shoppingProductSlice = createSlice({
     builder
       .addCase(fetchAllFilteredProducts.pending, (state, action) => {
         state.isLoading = true;
+        state.isFilteredProductsLoading = true;
         state.filteredProductsRequestId = action.meta.requestId;
       })
       .addCase(fetchAllFilteredProducts.fulfilled, (state, action) => {
         if (state.filteredProductsRequestId !== action.meta.requestId) return;
         state.isLoading = false;
+        state.isFilteredProductsLoading = false;
         state.productList = action.payload.data;
         state.filteredProductsRequestId = null;
       })
       .addCase(fetchAllFilteredProducts.rejected, (state, action) => {
         if (state.filteredProductsRequestId !== action.meta.requestId) return;
         state.isLoading = false;
+        state.isFilteredProductsLoading = false;
         state.productList = [];
         state.filteredProductsRequestId = null;
       })
-      .addCase(fetchProductDetails.pending, (state, action) => {
+      .addCase(fetchProductDetails.pending, (state) => {
         state.isLoading = true;
       })
       .addCase(fetchProductDetails.fulfilled, (state, action) => {
         state.isLoading = false;
         state.productDetails = action.payload.data;
       })
-      .addCase(fetchProductDetails.rejected, (state, action) => {
+      .addCase(fetchProductDetails.rejected, (state) => {
         state.isLoading = false;
         state.productDetails = null;
       })
+      .addCase(fetchTodaysDeals.pending, (state) => {
+        state.isDealsLoading = true;
+      })
       .addCase(fetchTodaysDeals.fulfilled, (state, action) => {
-        state.isLoading = false
-  state.todaysDeals = action.payload.data;
-})
+        state.isDealsLoading = false;
+        state.todaysDeals = action.payload.data;
+      })
+      .addCase(fetchTodaysDeals.rejected, (state) => {
+        state.isDealsLoading = false;
+        state.todaysDeals = [];
+      })
   },
 });
 

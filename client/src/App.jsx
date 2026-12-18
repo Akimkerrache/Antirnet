@@ -1,4 +1,4 @@
-import { Route, Routes, Navigate } from "react-router-dom";
+import { Route, Routes, Navigate, useLocation } from "react-router-dom";
 import AuthLayout from "./components/auth/layout";
 import AuthLogin from "./pages/auth/login";
 import AuthRegister from "./pages/auth/register";
@@ -21,7 +21,7 @@ import UnauthPage from "./pages/unauth-page";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { checkAuth } from "./store/auth-slice";
-import { Skeleton } from "@/components/ui/skeleton";
+import PageLoader from "@/components/common/page-loader";
 import PaypalReturnPage from "./pages/shopping-view/paypal-return";
 import PaymentSuccessPage from "./pages/shopping-view/payment-success";
 import ProductDetailPage from "./pages/shopping-view/ProductDetailPage";
@@ -35,14 +35,16 @@ function App() {
     (state) => state.auth,
   );
   const dispatch = useDispatch();
+  const location = useLocation();
 
   useEffect(() => {
     dispatch(checkAuth());
   }, [dispatch]);
 
-  if (isLoading) return <Skeleton className="w-[800] bg-black h-[600px]" />;
+  const isPublicShoppingRoute =
+    location.pathname === "/" || location.pathname.startsWith("/shop/");
 
-  //console.log(isLoading, user);
+  if (isLoading && !isPublicShoppingRoute) return <PageLoader />;
 
   return (
     <div className="flex min-h-screen flex-col overflow-hidden bg-background text-foreground transition-colors duration-300">

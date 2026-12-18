@@ -9,12 +9,12 @@ import { Button } from "@/components/ui/button";
 import Hero from "@/components/shopping-view/hero";
 import ShoppingProductTile from "@/components/shopping-view/product-tile";
 import { fetchAllCategories } from "@/store/admin/category-slice";
-import { getFeatureImages } from "@/store/common-slice";
 import { addToCart, fetchCartItems } from "@/store/shop/cart-slice";
 import {
   fetchAllFilteredProducts,
   fetchTodaysDeals,
 } from "@/store/shop/products-slice";
+import { LoaderCircle } from "lucide-react";
 
 const reveal = {
   hidden: { opacity: 0, y: 20 },
@@ -37,11 +37,18 @@ function SectionHeading({ title, subtitle }) {
 }
 
 function ShoppingHome() {
-  const { productList, todaysDeals } = useSelector(
+  const {
+    productList,
+    todaysDeals,
+    isFilteredProductsLoading,
+    isDealsLoading,
+  } = useSelector(
     (state) => state.shopProducts,
   );
   const { user } = useSelector((state) => state.auth);
-  const { categoryList } = useSelector((state) => state.adminCategory);
+  const { categoryList, isLoading: isCategoriesLoading } = useSelector(
+    (state) => state.adminCategory,
+  );
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -66,7 +73,6 @@ function ShoppingHome() {
       }),
     );
     dispatch(fetchTodaysDeals());
-    dispatch(getFeatureImages());
     dispatch(fetchAllCategories());
   }, [dispatch]);
 
@@ -80,7 +86,14 @@ function ShoppingHome() {
             title={t("home.shopByCategory")}
             subtitle={t("home.categorySubtitle")}
           />
-          {categoryList?.length ? (
+          {isCategoriesLoading ? (
+            <div className="flex justify-center py-10">
+              <LoaderCircle
+                aria-label={t("listing.searching")}
+                className="h-8 w-8 animate-spin text-asugen-blue"
+              />
+            </div>
+          ) : categoryList?.length ? (
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -139,44 +152,62 @@ function ShoppingHome() {
             title={t("home.deals")}
             subtitle={t("home.dealsSubtitle")}
           />
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {todaysDeals?.map((productItem, index) => (
-              <motion.div
-                key={productItem._id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ delay: Math.min(index * 0.05, 0.3) }}
-              >
-                <ShoppingProductTile
-                  product={productItem}
-                  handleAddtoCart={handleAddtoCart}
-                />
-              </motion.div>
-            ))}
-          </div>
+          {isDealsLoading ? (
+            <div className="flex justify-center py-10">
+              <LoaderCircle
+                aria-label={t("listing.searching")}
+                className="h-8 w-8 animate-spin text-asugen-blue"
+              />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {todaysDeals?.map((productItem, index) => (
+                <motion.div
+                  key={productItem._id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ delay: Math.min(index * 0.05, 0.3) }}
+                >
+                  <ShoppingProductTile
+                    product={productItem}
+                    handleAddtoCart={handleAddtoCart}
+                  />
+                </motion.div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       <section className="px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <SectionHeading title={t("home.featured")} />
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {productList?.map((productItem, index) => (
-              <motion.div
-                key={productItem._id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ delay: Math.min(index * 0.04, 0.28) }}
-              >
-                <ShoppingProductTile
-                  product={productItem}
-                  handleAddtoCart={handleAddtoCart}
-                />
-              </motion.div>
-            ))}
-          </div>
+          {isFilteredProductsLoading ? (
+            <div className="flex justify-center py-10">
+              <LoaderCircle
+                aria-label={t("listing.searching")}
+                className="h-8 w-8 animate-spin text-asugen-blue"
+              />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {productList?.map((productItem, index) => (
+                <motion.div
+                  key={productItem._id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ delay: Math.min(index * 0.04, 0.28) }}
+                >
+                  <ShoppingProductTile
+                    product={productItem}
+                    handleAddtoCart={handleAddtoCart}
+                  />
+                </motion.div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </div>

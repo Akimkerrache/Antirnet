@@ -14,6 +14,7 @@ import {
   ShipIcon,
   XCircle,
 } from "lucide-react";
+import PageLoader from "@/components/common/page-loader";
 
 function ManagerDashboard() {
   const dispatch = useDispatch();
@@ -45,69 +46,71 @@ function ManagerDashboard() {
   const totalRejected = stats?.totalRejected || 0;
 
   return (
-    <div className="p-6 space-y-8 max-w-screen-2xl mx-auto">
-      <div className="flex justify-between items-center">
-        <h1 className="text-4xl font-bold">Tableau de bord Manager</h1>
-        <Badge variant="outline" className="text-base px-4 py-2">
+    <>
+    {isLoading && <PageLoader />}
+    <div className="mx-auto w-full max-w-screen-2xl min-w-0 space-y-5 sm:space-y-7">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold sm:text-3xl">Tableau de bord Manager</h1>
+        <Badge variant="outline" className="max-w-full truncate px-3 py-1.5 text-sm sm:px-4 sm:py-2 sm:text-base">
           {user?.userName || "Manager"}
         </Badge>
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Commandes en attente</CardTitle>
-            <Loader2 className="text-rose-400" />
+          <CardHeader className="flex flex-row items-start justify-between gap-2 p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">Commandes en attente</CardTitle>
+            <Loader2 className="h-5 w-5 shrink-0 text-rose-400" />
           </CardHeader>
-          <CardContent>
-            <p className="text-5xl font-bold">{totalPendingOrders}</p>
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-3xl font-bold sm:text-4xl">{totalPendingOrders}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>En cours</CardTitle>
-            <WorkflowIcon className="text-amber-400" />
+          <CardHeader className="flex flex-row items-start justify-between gap-2 p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">En cours</CardTitle>
+            <WorkflowIcon className="h-5 w-5 shrink-0 text-amber-400" />
           </CardHeader>
-          <CardContent>
-            <p className="text-5xl font-bold">{totalInProcess}</p>
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-3xl font-bold sm:text-4xl">{totalInProcess}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>En livraison</CardTitle>
-            <ShipIcon className="text-cyan-500" />
+          <CardHeader className="flex flex-row items-start justify-between gap-2 p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">En livraison</CardTitle>
+            <ShipIcon className="h-5 w-5 shrink-0 text-cyan-500" />
           </CardHeader>
-          <CardContent>
-            <p className="text-5xl font-bold">{totalShipping}</p>
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-3xl font-bold sm:text-4xl">{totalShipping}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Rejetées</CardTitle>
-            <XCircle className="text-red" />
+          <CardHeader className="flex flex-row items-start justify-between gap-2 p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">Rejetées</CardTitle>
+            <XCircle className="h-5 w-5 shrink-0 text-red" />
           </CardHeader>
-          <CardContent>
-            <p className="text-5xl font-bold">{totalRejected}</p>
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-3xl font-bold sm:text-4xl">{totalRejected}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Produits vendus</CardTitle>
-            <TrendingUp className="text-green-600" />
+          <CardHeader className="flex flex-row items-start justify-between gap-2 p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">Produits vendus</CardTitle>
+            <TrendingUp className="h-5 w-5 shrink-0 text-green-600" />
           </CardHeader>
-          <CardContent>
-            <p className="text-5xl font-bold text-primary">{totalUnits}</p>
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-3xl font-bold text-primary sm:text-4xl">{totalUnits}</p>
           </CardContent>
         </Card>
 
         <Card className="border-emerald-200 bg-emerald-50 dark:bg-emerald-950">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Bonus (200 DZD / produit)</CardTitle>
-            <Gift className="text-amber-600" />
+          <CardHeader className="flex flex-row items-start justify-between gap-2 p-4 sm:p-5">
+            <CardTitle className="text-sm leading-tight sm:text-base">Bonus (200 DZD / produit)</CardTitle>
+            <Gift className="h-5 w-5 shrink-0 text-amber-600" />
           </CardHeader>
-          <CardContent>
-            <p className="text-5xl font-bold text-emerald-600">
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
+            <p className="text-2xl font-bold text-emerald-600 sm:text-4xl">
               {totalBonus.toLocaleString()} DZD
             </p>
           </CardContent>
@@ -115,13 +118,14 @@ function ManagerDashboard() {
       </div>
 
       {/* Period + Navigation */}
-      <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
-        <div className="flex gap-2">
+      <div className="flex min-w-0 flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
+        <div className="flex w-full gap-2 sm:w-auto">
           {["daily", "weekly", "monthly"].map((p) => (
             <Button
               key={p}
               variant={period === p ? "default" : "outline"}
               onClick={() => setPeriod(p)}
+              className="min-w-0 flex-1 px-2 text-xs sm:flex-none sm:px-4 sm:text-sm"
             >
               {p === "daily"
                 ? "Quotidien"
@@ -154,9 +158,9 @@ function ManagerDashboard() {
       </div>
 
       {/* Chart */}
-      <Card>
-        <CardHeader>
-          <CardTitle>
+      <Card className="min-w-0 overflow-hidden">
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-lg sm:text-2xl">
             {period === "daily"
               ? "Ventes par jour"
               : period === "weekly"
@@ -164,17 +168,14 @@ function ManagerDashboard() {
                 : "Ventes par mois"}
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          {isLoading ? (
-            <p className="text-center py-12 text-muted-foreground">
-              Chargement des données...
-            </p>
-          ) : (
+        <CardContent className="min-w-0 px-3 pb-3 sm:px-6 sm:pb-6">
+          <div className="h-[280px] w-full sm:h-[360px] lg:h-[420px]">
             <ManagerSalesChart data={chartData} period={period} />
-          )}
+          </div>
         </CardContent>
       </Card>
     </div>
+    </>
   );
 }
 

@@ -22,6 +22,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { fetchAllCategories } from "@/store/admin/category-slice";
 import emptySearch from "@/assets/task-searching.png";
 import { Input } from "@/components/ui/input";
+import PageLoader from "@/components/common/page-loader";
 import {
   getSearchResults,
   resetSearchResults,
@@ -50,7 +51,9 @@ function createSearchParamsHelper(filterParams) {
 
 function ShoppingListing() {
   const dispatch = useDispatch();
-  const { productList } = useSelector((state) => state.shopProducts);
+  const { productList, isFilteredProductsLoading } = useSelector(
+    (state) => state.shopProducts,
+  );
   const {
     searchResults,
     isLoading: isSearching,
@@ -58,7 +61,9 @@ function ShoppingListing() {
   } = useSelector((state) => state.shopSearch);
   const { cartItems } = useSelector((state) => state.shopCart);
   const { user } = useSelector((state) => state.auth);
-  const { categoryList } = useSelector((state) => state.adminCategory);
+  const { categoryList, isLoading: isCategoriesLoading } = useSelector(
+    (state) => state.adminCategory,
+  );
   const [filters, setFilters] = useState({});
   const [sort, setSort] = useState(null);
   const [keyword, setKeyword] = useState("");
@@ -216,6 +221,8 @@ function ShoppingListing() {
   }
 
   return (
+    <>
+    {(isFilteredProductsLoading || isCategoriesLoading) && <PageLoader />}
     <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 px-4 md:px-6 pt-28">
       <aside className="hidden md:block">
         <ProductFilter
@@ -378,6 +385,7 @@ function ShoppingListing() {
         </div>
       </div>
     </div>
+    </>
   );
 }
 

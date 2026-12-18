@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const OrderSchema = new mongoose.Schema(
   {
     clientId: { type: String, default: null }, // client id
+    customerEmail: String,
     sellerId: { type: String, default: null }, // for logged in manager or admin
     cartItems: [
       {
